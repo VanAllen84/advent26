@@ -38,3 +38,8 @@ window.ER_BEWERTUNG = {
     23: ["", ""],   // T23 · Karte 5 
     24: ["", ""],   // T24 · Karte 15 
 };
+
+// Kommentare von ihm (Aufgabe, Alternative). Sie sieht sie ab dem 25. Dezember nur, wenn sie in ihrer App auf "Seine Kommentare ansehen" tippt.
+window.ER_KOMMENTARE = {
+    2: ["So kommt am Tag schon Stimmung auf und es wird nicht so schnell langweilig. Das könnte man gerne öfter machen…",""],
+};
