@@ -17,7 +17,7 @@ window.ER_BEWERTUNG = {
     2:  ["A", ""],   // T2 · Karte 23 
     3:  ["A", ""],   // T3 · Karte 10 
     4:  ["", ""],   // T4 · Karte 24 
-    5:  ["", ""],   // T5 · Karte 7 
+    5:  ["A", ""],   // T5 · Karte 7 
     6:  ["", ""],   // T6 · Karte 20 
     7:  ["", ""],   // T7 · Karte 3 
     8:  ["", ""],   // T8 · Karte 17 
