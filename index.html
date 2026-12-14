@@ -3798,5 +3798,54 @@ document.addEventListener("DOMContentLoaded", function () {
     } catch (e) {}
 });
 </script>
+<!-- Wiedersehens-Hinweis: erscheint, wenn sie mehr als 3 Tage nicht in der App war -->
+<style>
+#pausenHinweis { position: fixed; inset: 0; z-index: 100000; display: none; align-items: center; justify-content: center; padding: 18px; box-sizing: border-box; background: rgba(8,6,14,0.94); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); overflow-y: auto; }
+#pausenHinweis .ph-box { position: relative; width: min(440px, 100%); margin: auto; padding: 26px 22px 22px; box-sizing: border-box; border: 1px solid #d4af37; border-radius: 16px; background: linear-gradient(180deg, rgba(212,175,55,0.12), rgba(212,175,55,0.03)); box-shadow: 0 0 26px rgba(212,175,55,0.22); color: #f0e8cf; text-align: left; animation: phIn 0.7s ease both; }
+@keyframes phIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+#pausenHinweis h2 { margin: 0 0 16px; text-align: center; font-family: Georgia, serif; font-weight: normal; font-size: 1.35rem; letter-spacing: 1px; color: #d4af37; }
+#pausenHinweis .ph-tage { text-align: center; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; color: #d9c98e; margin: 0 0 8px; }
+#pausenHinweis p { margin: 0 0 12px; font-size: 0.97rem; line-height: 1.6; }
+#pausenHinweis .ph-fuss { text-align: center; margin: 16px 0 12px; }
+#pausenHinweis button { display: block; width: 100%; padding: 13px 16px; border: 1px solid #d4af37; border-radius: 999px; background: linear-gradient(180deg, #e2bf55, #c49a2c); color: #1b1408; font-family: inherit; font-size: 1.02rem; font-weight: 600; letter-spacing: 0.04em; cursor: pointer; -webkit-tap-highlight-color: transparent; box-shadow: 0 3px 14px rgba(212,175,55,0.35); }
+#pausenHinweis button:active { transform: scale(0.98); }
+</style>
+<div id="pausenHinweis" role="dialog" aria-modal="true" aria-label="Hinweis vom Kalender">
+  <div class="ph-box">
+    <h2>Hallo, ich bins, dein Adventskalender.</h2>
+    <p>Ich habe mich schon die ganze Zeit so auf dich gefreut und darauf, deinen Alltag etwas zu versüßen und in Szene zu setzen.</p>
+    <p>Jedes meiner Türchen wurde mit sehr viel Liebe für dich vorbereitet, und ich habe täglich darauf gewartet, dass du wieder kommst. Es sind nun schon <span id="phX"></span> Tage vergangen, und es war still. Ich dachte schon, du magst mich gar nicht oder hast einen anderen Kalender viel lieber als mich. Ich gebe zu: Das hat mich schon etwas traurig gemacht.</p>
+    <p>Meinem Erfinder geht es da, glaube ich, sehr ähnlich. Er hat sich so viele Gedanken gemacht, im Laufe des Jahres weit über hundert Stunden in die Vorbereitungen investiert und sitzt vermutlich gerade auch ein wenig traurig da.</p>
+    <p>Ich weiß, dass der Alltag laut ist und die Tage voll sind. Wir (mein Erfinder und ich) sind nicht böse auf dich, nur ein bisschen einsam und, ehrlich gesagt, auch ein wenig frustriert.</p>
+    <p>Deshalb habe ich mich entschieden, erst einmal eine kurze Pause einzulegen, statt weiter die Türchen für dich bereitzuhalten. Ich wusste ja nicht, ob und wann du mich wieder brauchst.</p>
+    <p>Wenn du magst, schau wieder vorbei. Ich bin sofort wieder für dich da, und alle Türchen sind noch da. Es muss ja nicht täglich sein, aber ein Lebenszeichen zwischendurch würde uns schon freuen …</p>
+    <p class="ph-fuss">Wenn du doch weitermachen möchtest, folge dem Button:</p>
+    <button type="button" id="phWeiter">Ich bin wieder da 🎄</button>
+  </div>
+</div>
+<script>
+(function () {
+  var K = "adventLetzterBesuch26", SCHWELLE = 3;
+  function zahl(d) { return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  function tage(z) { return Math.floor(Date.UTC(Math.floor(z / 10000), Math.floor(z / 100) % 100 - 1, z % 100) / 86400000); }
+  try {
+    var jetztD = (typeof jetzt === "function") ? jetzt() : new Date();
+    var heute = zahl(jetztD);
+    if (heute < 20261201 || heute > 20261224) return;
+    var letzter = 0;
+    try { letzter = parseInt(localStorage.getItem(K), 10) || 0; } catch (e) {}
+    try { var m = JSON.parse(localStorage.getItem("adventOeffnetAm26") || "{}") || {}; for (var k in m) { var v = Number(m[k]); if (v > letzter && v <= heute) letzter = v; } } catch (e) {}
+    var test = null;
+    var x = test ? parseInt(test[1], 10) : (letzter ? tage(heute) - tage(letzter) : 0);
+    if (!test) { try { localStorage.setItem(K, String(heute)); } catch (e) {} }
+    if (x <= SCHWELLE) return;
+    var ov = document.getElementById("pausenHinweis");
+    var W = ["", "", "", "", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"], z = x <= 12 ? W[x] : String(x);
+    document.getElementById("phX").textContent = z;
+    document.getElementById("phWeiter").addEventListener("click", function () { ov.style.display = "none"; document.documentElement.style.overflow = ""; });
+    ov.style.display = "flex"; document.documentElement.style.overflow = "hidden";
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
